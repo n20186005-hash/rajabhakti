@@ -1,6 +1,7 @@
 ---
 import { getI18n, languagesList, type Lang } from '../../i18n/ui';
 import { topics, getTopic } from '../../i18n/topics';
+import { huaHinTourUrl } from '../../i18n/transport-guide';
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import { siteConfig } from '../../config';
 
@@ -13,6 +14,7 @@ const slug = Astro.params.topic as string;
 const topic = getTopic(lang, slug);
 if (!topic) return Astro.redirect(`/${lang}/`);
 const mapsUrl = topic.mapUrl ?? siteConfig.mapsUrl;
+const tour = topic.transportTour;
 const alternateLanguages=languagesList.filter(l=>getTopic(l,slug)).map(l=>({lang:l,path:`/${l}/${slug}/`}));
 const labels:Record<Lang,Record<string,string>>={
 en:{map:'View on Google Maps',about:'About the attraction',manager:'About the attraction and who manages it',basic:'Basic Visitor Information',destination:'Destination',area:'Area',hours:'Opening and admission',hoursText:'Confirm current hours, admission and access with the destination operator',navigation:'Navigation',navLink:'Open dedicated Google Maps search',photo:'Photography Spots and Observation Details',route:'Recommended Route: Step by Step',stay:'Where to Stay for This Visit',stayText:'Compare stays in central Hua Hin for dining and rail connections, Nong Kae for the southern coast, or Khao Takiab for beaches. Confirm the address and journey before booking.',feedback:'Visitor Feedback',feedbackText:'For recent experiences and visitor observations, open this destination’s own Google Maps listing. Ratings change and are not reproduced here.',reviews:'Read current visitor reviews',photos:'Photos of',faq:'Frequently asked questions',related:'Related guides',kings:'The seven kings at a glance'},
@@ -37,6 +39,8 @@ const e=extraLabels[lang];
   breadcrumb={topic.breadcrumb}
   messages={messages}
   alternateLanguages={alternateLanguages}
+  articleHeadline={tour ? topic.h1 : undefined}
+  textOnlyPreview={slug === 'how-to-get-there'}
 >
   <!-- Page header -->
   <section class="pt-28 pb-10 bg-teakDeep text-ivory">
@@ -53,6 +57,27 @@ const e=extraLabels[lang];
       </nav>
       <h1 class="font-display font-semibold text-3xl md:text-5xl text-ivory mt-4 gold-text-bright">{topic.h1}</h1>
       <p class="mt-4 text-ivory/85 leading-relaxed">{topic.intro}</p>
+      {tour && (
+        <>
+          <a href="#independent-travel" class="mt-4 inline-block text-goldBright underline underline-offset-4 hover:text-white">
+            {tour.directions}
+          </a>
+          <aside class="mt-6 rounded-xl border border-gold/30 bg-teak p-4 sm:p-6" aria-labelledby="tour-heading">
+            <h2 id="tour-heading" class="font-display text-xl text-goldBright">{tour.heading}</h2>
+            <p class="mt-2 text-ivory/90">{tour.description}</p>
+            <p id="tour-disclosure" class="mt-3 text-sm text-ivory/85">{tour.disclosure}</p>
+            <a
+              href={huaHinTourUrl}
+              rel="sponsored noopener"
+              target="_blank"
+              aria-describedby="tour-disclosure"
+              class="mt-4 inline-flex min-h-[64px] w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-3 text-center font-semibold text-teak hover:bg-goldBright focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-goldBright lg:w-[280px]"
+            >
+              {tour.cta}<span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </>
+      )}
       {topic.expandedFacts && <div class="flex flex-wrap gap-3 mt-5 text-sm"><span class="rounded-full border border-gold/50 px-4 py-2">{topic.expandedFacts.category}</span><span class="rounded-full border border-gold/50 px-4 py-2">{e.hours}：{topic.expandedFacts.opening}</span><a class="rounded-full border border-gold/50 px-4 py-2 hover:text-goldBright" href={mapsUrl} target="_blank" rel="noopener">{e.rating}：{e.ratingLink} ↗</a></div>}
       {topic.management && <a href={mapsUrl} target="_blank" rel="noopener" class="inline-flex mt-5 rounded-full bg-gold px-5 py-2.5 font-semibold text-teak hover:bg-goldBright">{u.map}：{topic.h1} ↗</a>}
       {topic.updated && <span class="chip text-goldBright border-gold/40 mt-5 inline-flex">{topic.updated}</span>}
@@ -98,11 +123,23 @@ const e=extraLabels[lang];
   <section class="py-14 bg-ivory text-ink">
     <div class="max-w-4xl mx-auto px-5 space-y-12">
       {topic.sections.map((s) => (
-        <div>
+        <div id={s.id} class:list={[s.id && 'scroll-mt-24']}>
           <h2 class="font-display text-2xl md:text-3xl text-teak mb-4">{s.heading}</h2>
-          <div class="space-y-3 text-ink/85">
+          {s.body.length > 0 && <div class="space-y-3 text-ink/85">
             {s.body.map((p) => <p>{p}</p>)}
-          </div>
+          </div>}
+          {s.items && <div class="space-y-5">
+            {s.items.map((item) => (
+              <div>
+                <h3 class="font-display font-semibold text-lg text-teak">{item.heading}</h3>
+                <p class="mt-1 text-ink/85">{item.text}</p>
+                {item.link && <a href={item.link.href} class="mt-1 inline-block text-teak underline underline-offset-4">{item.link.label}</a>}
+              </div>
+            ))}
+          </div>}
+          {s.links?.map((link) => (
+            <a href={link.href} class="mt-3 inline-block text-teak underline underline-offset-4">{link.label}</a>
+          ))}
         </div>
       ))}
 

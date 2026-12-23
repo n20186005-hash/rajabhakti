@@ -1,3 +1,5 @@
+const rajabhaktiTourismUrl = 'https://www.thailandtravel.or.jp/rajabhakti-park/';
+
 export const siteConfig = {
   // attraction basics
   name: {
@@ -55,12 +57,12 @@ export const siteConfig = {
   // JSON-LD / OG
   sameAs: [
     'https://maps.app.goo.gl/c1sbfUirS3S5eCGE8',
-    'https://www.tourismthailand.org/Attraction/rajabhakti-park',
+    rajabhaktiTourismUrl,
     'https://en.wikipedia.org/wiki/Rajabhakti_Park',
   ],
 
   // official government / tourism-authority portal (E-E-A-T outbound link)
-  govtTourismUrl: 'https://www.tourismthailand.org/Attraction/rajabhakti-park',
+  govtTourismUrl: rajabhaktiTourismUrl,
 
   // semantic address parts for JSON-LD PostalAddress
   addressParts: {
@@ -82,11 +84,11 @@ export const siteConfig = {
   sources: [
     {
       name: {
-        th: 'การท่องเที่ยวแห่งประเทศไทย (ททท.) — อุทยานราชภักดิ์',
-        en: 'Tourism Authority of Thailand — Rajabhakti Park',
-        zh: '泰国国家旅游局（TAT）— 拉差帕迪公园',
+        th: 'การท่องเที่ยวแห่งประเทศไทย (ททท.) — อุทยานราชภักดิ์ (ภาษาญี่ปุ่น)',
+        en: 'Tourism Authority of Thailand — Rajabhakti Park (Japanese)',
+        zh: '泰国国家旅游局（TAT）— 拉差帕迪公园（日文）',
       },
-      url: 'https://www.tourismthailand.org/Attraction/rajabhakti-park',
+      url: rajabhaktiTourismUrl,
     },
     {
       name: {

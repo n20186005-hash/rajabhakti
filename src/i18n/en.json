@@ -396,7 +396,7 @@
     "lead": "Rajabhakti Park is located in Nong Kae, Hua Hin District, Prachuap Khiri Khan Province.",
     "nearbyNote": "When visiting Rajabhakti Park, visitors can easily explore surrounding historical landmarks and points of interest, including Khao Takiab (Chopsticks Mountain) and the historic Hua Hin Railway Station.",
     "officialNote": "For official updates and regional tourism information, visit the",
-    "officialLink": "Thailand Official Tourism Portal",
+    "officialLink": "Tourism Authority of Thailand’s Rajabhakti Park page (Japanese)",
     "address": "FXX8+H8H, 8 Phet Kasem Rd, Nong Kae, Hua Hin District, Prachuap Khiri Khan 77110, Thailand",
     "phone": "+66 64 931 8466",
     "plusCode": "FXX8+H8H · Hua Hin",
@@ -471,19 +471,19 @@
     "reviewsSourceLink": "View all reviews on Google Maps ↗",
     "imageCopyright": "Image copyright: All images shown on this website are the property and copyright of their original photographers.",
     "disclaimerLead": "This site is a public-interest informational guide and is not an official outlet. We welcome your updates and corrections by email.",
-    "unofficial": "Unofficial independent non-profit / UNOFFICIAL INDEPENDENT NON-PROFIT: This website is an independent non-profit visitor-information project. We are not affiliated with the Royal Thai Army or any government agency.",
+    "unofficial": "Independent, unofficial visitor guide. We are not affiliated with the Royal Thai Army or any government agency.",
     "dataSource": "Data source · Data Source: The attraction information cited here is verified against public materials from the Tourism Authority of Thailand and Wikipedia.",
-    "copyright": "© 2026 Rajabhakti Park — a non-profit educational travel guide",
+    "copyright": "© 2026 Rajabhakti Park — an independent educational travel guide",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
     "cookies": "Cookie Settings",
-    "transparencyTitle": "Non-profit & Donation Transparency",
-    "transparency": "This website operates independently as a non-profit educational guide. Rajabhakti Park itself is maintained through public and private donations via the Rajabhakti Park Foundation. All on-site donations go directly to the foundation for the park's upkeep."
+    "transparencyTitle": "Affiliate links and park donations",
+    "transparency": "This website operates independently as an educational guide and may earn a commission from bookings through disclosed affiliate links. Rajabhakti Park itself is maintained through public and private donations via the Rajabhakti Park Foundation. All on-site donations go directly to the foundation for the park's upkeep."
   },
   "legal": {
     "privacy": {
       "title": "Privacy Policy",
-      "updated": "Last updated: July 2026",
+      "updated": "Last updated: December 2026",
       "sections": [
         {
           "h": "Information we collect",
@@ -507,6 +507,14 @@
         {
           "h": "Third-party services",
           "p": "Our website may use third-party services such as Google Maps (for embedded maps and location data), Google Analytics (for traffic analysis) and Unsplash (for images). These services have their own privacy policies."
+        },
+        {
+          "h": "Viator affiliate links",
+          "p": "Some guides link to Viator with a referral identifier. If you follow a link, Viator may use cookies and the identifier on its site to attribute a booking. We may earn a commission on qualifying bookings. Viator handles booking and payment information under its own privacy policy.",
+          "link": {
+            "label": "Viator privacy policy",
+            "href": "https://www.viator.com/support/privacyPolicy"
+          }
         },
         {
           "h": "Your rights",
@@ -548,7 +556,7 @@
     },
     "cookies": {
       "title": "Cookie Settings",
-      "updated": "Last updated: July 2026",
+      "updated": "Last updated: December 2026",
       "intro": "We use cookies to improve your browsing experience. You can manage your preferences below.",
       "categories": [
         {
@@ -559,10 +567,9 @@
         },
         {
           "h": "Analytics cookies",
-          "p": "They help us understand how visitors interact with our website by collecting anonymous usage data.",
+          "p": "With your permission, Google Analytics measures how visitors use this site.",
           "sub": "Google Analytics",
-          "subStatus": "Active",
-          "active": true
+          "analytics": true
         },
         {
           "h": "Preference cookies",
@@ -579,9 +586,11 @@
           "active": false
         }
       ],
-      "consent": "You can change your cookie settings at any time. Please note that disabling certain cookies may affect the functionality of the website.",
-      "save": "Save preferences",
-      "rejectAll": "Reject all"
+      "consent": "Analytics is off until you allow it. You can reject it here at any time, including after allowing it.",
+      "analyticsEnabled": "Allowed",
+      "analyticsDisabled": "Off",
+      "allowAnalytics": "Allow analytics",
+      "rejectAnalytics": "Reject analytics"
     }
   }
 }

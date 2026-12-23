@@ -1,10 +1,9 @@
 /* Rajabhakti Park — minimal PWA service worker */
-const CACHE = 'rajabhakti-v1';
+const CACHE = 'rajabhakti-v3';
 const CORE_ASSETS = [
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/gallery/rajabhakti-park-1.jpg',
 ];
 
 self.addEventListener('install', (event) => {

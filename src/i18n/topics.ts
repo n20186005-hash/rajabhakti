@@ -1,5 +1,6 @@
 import type { Lang } from './ui';
 import { expansionTopics } from './expansions';
+import { transportTopics } from './transport-guide';
 
 export interface TopicKing {
   name: string;
@@ -7,9 +8,17 @@ export interface TopicKing {
   contribution: string;
 }
 
+interface SectionLink {
+  label: string;
+  href: string;
+}
+
 export interface TopicSection {
   heading: string;
   body: string[];
+  id?: string;
+  items?: { heading: string; text: string; link?: SectionLink }[];
+  links?: SectionLink[];
 }
 
 export interface TopicLink {
@@ -26,6 +35,13 @@ export interface TopicContent {
   h1: string;
   intro: string;
   sections: TopicSection[];
+  transportTour?: {
+    heading: string;
+    description: string;
+    disclosure: string;
+    cta: string;
+    directions: string;
+  };
   kings?: TopicKing[];
   faq: { q: string; a: string }[];
   breadcrumb: { name: string; url: string }[];
@@ -298,72 +314,7 @@ export const topics: TopicContent[] = [
     ],
     updated: 'Photography guide updated October 2026',
   },
-  {
-    lang: 'en',
-    slug: 'how-to-get-there',
-    title: 'How to Get to Rajabhakti Park from Hua Hin (Transport Guide)',
-    description:
-      'Directions to Rajabhakti Park from Hua Hin town — by car, songthaew, train (Suan Son Pradiphat Halt), taxi and from Hua Hin Airport.',
-    h1: 'How to Get to Rajabhakti Park',
-    intro:
-      'Rajabhakti Park is about 8 km south of Hua Hin town centre on Phet Kasem Road (Highway 4), Prachuap Khiri Khan. Here are the practical ways to reach it.',
-    sections: [
-      {
-        heading: 'By car / taxi',
-        body: [
-          'From Hua Hin town, head south on Phet Kasem Road (Highway 4) for about 8 km. Free parking is available on site.',
-          'A private taxi or ride-hailing car from Hua Hin costs a modest fare and drops you at the entrance.',
-        ],
-      },
-      {
-        heading: 'By public transport',
-        body: [
-          'Green songthaews (shared taxis) run regularly from Hua Hin to Khao Takiab. From Khao Takiab you can take a taxi or walk the remaining stretch to the park.',
-          'Suan Son Pradiphat Railway Halt is about 790 metres east of the park — a scenic option if you are travelling by train along the coast.',
-        ],
-      },
-      {
-        heading: 'From Hua Hin Airport',
-        body: [
-          'Hua Hin Airport is roughly 20–30 minutes away by taxi or airport shuttle.',
-        ],
-      },
-      {
-        heading: 'Nearby stops to combine',
-        body: [
-          'Pair your visit with Khao Takiab (Chopsticks Mountain) and the historic Hua Hin Railway Station, both a short drive away.',
-        ],
-      },
-    ],
-    faq: [
-      {
-        q: 'How far is Rajabhakti Park from Hua Hin?',
-        a: 'About 8 km south of Hua Hin town centre, roughly 15–20 minutes by car.',
-      },
-      {
-        q: 'Is there public transport?',
-        a: 'Green songthaews run to Khao Takiab; from there take a taxi or walk. The Suan Son Pradiphat Railway Halt is about 790 m east of the park.',
-      },
-      {
-        q: 'Is parking free?',
-        a: 'Yes, free on-site parking is available.',
-      },
-      {
-        q: 'Can I visit by train?',
-        a: 'Yes — Suan Son Pradiphat Railway Halt is about 790 m east of the park.',
-      },
-    ],
-    breadcrumb: [
-      { name: 'Home', url: '/en/' },
-      { name: 'How to Get There', url: '/en/how-to-get-there/' },
-    ],
-    related: [
-      { title: 'Visitor Guide', url: '/en/visitor-guide/', desc: 'Hours, free entry and facilities.' },
-      { title: 'Photography Guide', url: '/en/photos/', desc: 'Best spots and golden-hour tips.' },
-      { title: 'The Seven Great Kings', url: '/en/seven-kings/', desc: 'Who the seven bronze statues honour.' },
-    ],
-    updated: 'Transport guide updated October 2026',
-  },
+  ...transportTopics,
   {
     lang: 'th',
     slug: 'history',

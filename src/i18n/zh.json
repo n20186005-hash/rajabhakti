@@ -523,7 +523,7 @@
     "lead": "拉差帕迪公园位于巴蜀府华欣县 Nong Kae 区，距离华欣市中心约 8 公里",
     "nearbyNote": "游览拉差帕迪公园时，游客可以方便地探索周边的历史地标与景点，包括筷子山（Khao Takiab）与华欣火车站。",
     "officialNote": "如需官方最新资讯与区域旅游信息，请访问",
-    "officialLink": "泰国国家旅游局官方页面",
+    "officialLink": "泰国国家旅游局拉差帕迪公园页面（日文）",
     "address": "FXX8+H8H, 8 Phet Kasem Rd, Nong Kae, Hua Hin District, Prachuap Khiri Khan 77110泰国",
     "phone": "+66 64 931 8466",
     "plusCode": "FXX8+H8H · Hua Hin",
@@ -598,19 +598,19 @@
     "reviewsSourceLink": "在谷歌地图查看全部评价 ↗",
     "imageCopyright": "图片产权：本网站所展示的所有图片产权及版权均归原摄影者所有。",
     "disclaimerLead": "本站为公益科普向导，非官方站点；如有信息更新或纠错，欢迎来信。",
-    "unofficial": "非官方独立非营利项目 / UNOFFICIAL INDEPENDENT NON-PROFIT： 本网站是一个独立的非营利游客信息项目。我们与泰国皇家陆军或任何政府机构均无隶属关系。",
-    "dataSource": "数据源 · Data Source：本站引用的景点信息，均对照考证自泰国旅游局与维基百科的公开资料，不含任何商业性推荐。",
-    "copyright": "© 2026 拉差帕迪公园 — 非营利景点科普指南",
+    "unofficial": "本站是独立的非官方游客指南，与泰国皇家陆军或任何政府机构均无隶属关系。",
+    "dataSource": "数据源 · Data Source：本站引用的景点信息，均对照考证自泰国旅游局与维基百科的公开资料。",
+    "copyright": "© 2026 拉差帕迪公园 — 独立景点科普指南",
     "privacy": "隐私政策",
     "terms": "服务条款",
     "cookies": "Cookie 设置",
-    "transparencyTitle": "公益与捐赠透明度声明",
-    "transparency": "本网站作为一个独立的非盈利教育科普指南运营。拉差帕迪公园本身则由“拉差帕迪公园基金会”通过公众和私人捐款进行维护。游客在园区内的所有自愿捐款均直接用于公园的日常运营与保养。"
+    "transparencyTitle": "联盟链接与公园捐款",
+    "transparency": "本站独立运营，提供访客科普资料，并可能从已披露的联盟链接预订中获得佣金。拉差帕迪公园由拉差帕迪公园基金会通过公众和私人捐款维护。游客在园区内的所有自愿捐款均直接交给基金会，用于维护公园。"
   },
   "legal": {
     "privacy": {
       "title": "隐私政策",
-      "updated": "最后更新时间：2026年7月",
+      "updated": "最后更新时间：2026年12月",
       "sections": [
         {
           "h": "我们收集的信息",
@@ -634,6 +634,14 @@
         {
           "h": "第三方服务",
           "p": "我们的网站可能会使用第三方服务，例如谷歌地图（用于嵌入式地图和位置数据）、谷歌分析（用于流量分析）和 Unsplash（用于图片）。这些服务均有各自的隐私政策。"
+        },
+        {
+          "h": "Viator 联盟链接",
+          "p": "部分指南含有带推荐标识的 Viator 链接。打开链接后，Viator 可能在其网站上使用 Cookie 和该标识，识别预订来自哪个链接。符合条件的预订可能为本站带来佣金。Viator 根据其隐私政策处理预订和支付信息。",
+          "link": {
+            "label": "Viator 隐私政策",
+            "href": "https://www.viator.com/support/privacyPolicy"
+          }
         },
         {
           "h": "您的权利",
@@ -675,7 +683,7 @@
     },
     "cookies": {
       "title": "Cookie 设置",
-      "updated": "最后更新时间：2026年7月",
+      "updated": "最后更新时间：2026年12月",
       "intro": "我们使用 Cookie 来改善您的浏览体验。您可以在下方管理您的偏好设置。",
       "categories": [
         {
@@ -686,10 +694,9 @@
         },
         {
           "h": "分析型 Cookie",
-          "p": "它们通过收集匿名使用数据，帮助我们了解访客如何与我们的网站互动。",
+          "p": "经您允许后，Google Analytics 会统计访客如何使用本站。",
           "sub": "Google Analytics",
-          "subStatus": "激活",
-          "active": true
+          "analytics": true
         },
         {
           "h": "偏好 Cookie",
@@ -706,9 +713,11 @@
           "active": false
         }
       ],
-      "consent": "您可以随时更改您的 Cookie 设置。请注意，禁用某些 Cookie 可能会影响网站的功能。",
-      "save": "保存偏好设置",
-      "rejectAll": "拒绝一切"
+      "consent": "分析功能默认关闭。您可以随时在此拒绝分析或撤回已授予的许可。",
+      "analyticsEnabled": "已允许",
+      "analyticsDisabled": "已关闭",
+      "allowAnalytics": "允许分析",
+      "rejectAnalytics": "拒绝分析"
     }
   }
 }

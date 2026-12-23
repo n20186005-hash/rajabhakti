@@ -22,8 +22,13 @@ interface Props {
   breadcrumb: Crumb[];
   messages: any;
   alternateLanguages?: {lang: Lang; path: string}[];
+  articleHeadline?: string;
+  textOnlyPreview?: boolean;
 }
-const { lang, title, description, path, faqs, breadcrumb, messages, alternateLanguages } = Astro.props;
+const {
+  lang, title, description, path, faqs, breadcrumb, messages, alternateLanguages,
+  articleHeadline, textOnlyPreview = false,
+} = Astro.props;
 const canonical = `${siteConfig.domain}${path}`;
 const heroImage = `${siteConfig.domain}/gallery/rajabhakti-park-1.jpg`;
 const heroImageAlt = `${siteConfig.name.en} (${siteConfig.name.th}) — ${siteConfig.addressParts.addressLocality}, Thailand`;
@@ -54,6 +59,18 @@ const jsonLd: Record<string, unknown>[] = [
   },
 ];
 
+if (articleHeadline) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: articleHeadline,
+    description,
+    inLanguage: htmlLang[lang],
+    mainEntityOfPage: { '@id': canonical },
+  });
+}
+
 if (faqs.length > 0) {
   jsonLd.push({
     '@context': 'https://schema.org',
@@ -76,19 +93,16 @@ if (faqs.length > 0) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
     <script>
-      const w = window as any;
-      w.dataLayer = w.dataLayer || [];
-      function gtag(...args: any[]) { w.dataLayer.push(args); }
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
+      import '../scripts/analytics-consent';
     </script>
 
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#071a1c" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="icon" type="image/jpeg" href="/gallery/rajabhakti-park-1.jpg" />
+    {textOnlyPreview
+      ? <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+      : <link rel="icon" type="image/jpeg" href="/gallery/rajabhakti-park-1.jpg" />}
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -98,10 +112,14 @@ if (faqs.length > 0) {
     <meta property="og:locale" content={htmlLang[lang]} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={heroImage} />
-    <meta property="og:image:alt" content={heroImageAlt} />
+    {!textOnlyPreview && (
+      <>
+        <meta property="og:image" content={heroImage} />
+        <meta property="og:image:alt" content={heroImageAlt} />
+      </>
+    )}
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={textOnlyPreview ? "summary" : "summary_large_image"} />
 
     {(alternateLanguages ?? [{lang,path}]).map(a=><link rel="alternate" hreflang={htmlLang[a.lang]} href={`${siteConfig.domain}${a.path}`} />)}
     <link rel="alternate" hreflang="x-default" href={`${siteConfig.domain}${alternateLanguages?.find(a=>a.lang==='en')?.path ?? path}`} />
